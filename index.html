@@ -1,0 +1,4941 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#07152b">
+<title>Dark Diamond | Trading Journal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root{
+    --bg:#06101f;
+    --bg2:#0a1b34;
+    --panel:rgba(12,34,62,.72);
+    --panel2:rgba(17,48,86,.78);
+    --panel3:rgba(255,255,255,.055);
+    --border:rgba(125,211,252,.19);
+    --border2:rgba(255,255,255,.10);
+    --text:#f4fbff;
+    --text2:#d7edff;
+    --muted:#8ba8c5;
+    --blue:#38bdf8;
+    --blue2:#2563eb;
+    --cyan:#67e8f9;
+    --sky:#bae6fd;
+    --white:#fff;
+    --green:#34d399;
+    --red:#fb7185;
+    --yellow:#facc15;
+    --purple:#a78bfa;
+    --shadow:0 30px 90px rgba(1,15,35,.48);
+    --radius:26px;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    font-family:"Vazirmatn","Inter",sans-serif;
+    overflow-x:hidden;
+    background:
+        radial-gradient(circle at 15% 15%,rgba(37,99,235,.24),transparent 30%),
+        radial-gradient(circle at 85% 12%,rgba(34,211,238,.18),transparent 28%),
+        radial-gradient(circle at 50% 100%,rgba(59,130,246,.16),transparent 35%),
+        linear-gradient(135deg,#06101f,#09203b 48%,#07152a);
+    transition:background .5s,color .3s;
+}
+
+body.light{
+    --bg:#eef8ff;
+    --bg2:#dbeeff;
+    --panel:rgba(255,255,255,.74);
+    --panel2:rgba(255,255,255,.88);
+    --panel3:rgba(37,99,235,.045);
+    --border:rgba(37,99,235,.16);
+    --border2:rgba(15,80,130,.10);
+    --text:#07182d;
+    --text2:#163c62;
+    --muted:#55708d;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(56,189,248,.28),transparent 30%),
+        radial-gradient(circle at 90% 15%,rgba(37,99,235,.20),transparent 30%),
+        linear-gradient(135deg,#f5fbff,#e2f2ff,#f8fcff);
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.space-bg{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.space-grid{
+    position:absolute;
+    inset:0;
+    opacity:.5;
+    background-image:
+        linear-gradient(rgba(125,211,252,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(125,211,252,.035) 1px,transparent 1px);
+    background-size:55px 55px;
+    mask-image:linear-gradient(to bottom,#000,transparent 92%);
+}
+
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px),
+        radial-gradient(circle,rgba(125,211,252,.5) 1px,transparent 1.5px);
+    background-size:97px 113px,151px 137px;
+    background-position:20px 30px,80px 60px;
+    opacity:.25;
+    animation:starMove 35s linear infinite;
+}
+
+@keyframes starMove{
+    from{transform:translateY(0)}
+    to{transform:translateY(80px)}
+}
+
+.planet{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(1px);
+}
+
+.planet.one{
+    width:500px;
+    height:500px;
+    top:-260px;
+    right:-180px;
+    background:
+        radial-gradient(circle at 35% 30%,rgba(103,232,249,.34),transparent 35%),
+        radial-gradient(circle,rgba(37,99,235,.22),transparent 68%);
+    animation:planetFloat 13s ease-in-out infinite;
+}
+
+.planet.two{
+    width:420px;
+    height:420px;
+    left:-230px;
+    bottom:-220px;
+    background:
+        radial-gradient(circle at 60% 30%,rgba(56,189,248,.25),transparent 35%),
+        radial-gradient(circle,rgba(29,78,216,.2),transparent 70%);
+    animation:planetFloat 16s ease-in-out infinite reverse;
+}
+
+.planet.three{
+    width:240px;
+    height:240px;
+    left:45%;
+    top:38%;
+    background:radial-gradient(circle,rgba(34,211,238,.10),transparent 70%);
+    animation:planetFloat 18s ease-in-out infinite;
+}
+
+@keyframes planetFloat{
+    0%,100%{transform:translate3d(0,0,0)}
+    50%{transform:translate3d(20px,-30px,0)}
+}
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+#loginScreen{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+        radial-gradient(circle at center,rgba(56,189,248,.13),transparent 32%),
+        rgba(2,12,28,.94);
+    backdrop-filter:blur(24px);
+}
+
+.login-card{
+    position:relative;
+    width:min(455px,100%);
+    padding:42px;
+    border:1px solid rgba(125,211,252,.25);
+    border-radius:34px;
+    background:
+        linear-gradient(145deg,rgba(15,48,82,.88),rgba(6,23,45,.93));
+    box-shadow:
+        0 50px 120px rgba(0,0,0,.55),
+        0 0 70px rgba(37,99,235,.12),
+        inset 0 1px rgba(255,255,255,.12);
+    overflow:hidden;
+    animation:loginEnter .8s cubic-bezier(.16,1,.3,1);
+}
+
+.login-card:before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    top:-140px;
+    right:-100px;
+    border-radius:50%;
+    background:rgba(34,211,238,.15);
+    filter:blur(45px);
+}
+
+.login-card:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    bottom:-120px;
+    left:-80px;
+    border-radius:50%;
+    background:rgba(37,99,235,.14);
+    filter:blur(45px);
+}
+
+@keyframes loginEnter{
+    from{
+        opacity:0;
+        transform:translateY(35px) scale(.94);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.login-brand{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:17px;
+    margin-bottom:32px;
+}
+
+.login-diamond{
+    width:62px;
+    height:62px;
+    display:grid;
+    place-items:center;
+    transform:rotate(45deg);
+    border-radius:16px;
+    background:linear-gradient(135deg,#fff,#a5f3fc,#38bdf8,#2563eb);
+    box-shadow:
+        0 0 25px rgba(56,189,248,.35),
+        0 0 70px rgba(37,99,235,.18);
+    animation:diamondPulse 3s ease-in-out infinite;
+}
+
+.login-diamond span{
+    transform:rotate(-45deg);
+    color:#08203b;
+    font-size:28px;
+    font-weight:900;
+}
+
+@keyframes diamondPulse{
+    0%,100%{box-shadow:0 0 25px rgba(56,189,248,.35)}
+    50%{box-shadow:0 0 45px rgba(56,189,248,.58)}
+}
+
+.login-brand-text strong{
+    display:block;
+    font:900 24px Inter,sans-serif;
+    letter-spacing:1px;
+}
+
+.login-brand-text small{
+    color:var(--muted);
+    font:10px Inter,sans-serif;
+    letter-spacing:3px;
+}
+
+.login-title{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    font-size:28px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.login-sub{
+    position:relative;
+    z-index:2;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+    margin-bottom:28px;
+}
+
+.login-field{
+    position:relative;
+    z-index:2;
+    margin-bottom:16px;
+}
+
+.login-field label{
+    display:block;
+    color:var(--text2);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.login-input{
+    width:100%;
+    height:54px;
+    padding:0 16px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    outline:none;
+    color:var(--text);
+    background:rgba(255,255,255,.045);
+    transition:.25s;
+}
+
+.login-input:focus{
+    border-color:rgba(103,232,249,.7);
+    box-shadow:
+        0 0 0 4px rgba(56,189,248,.08),
+        0 0 25px rgba(56,189,248,.08);
+}
+
+.login-btn{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:58px;
+    margin-top:8px;
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:17px;
+    cursor:pointer;
+    overflow:hidden;
+    color:#05203b;
+    font-weight:900;
+    background:linear-gradient(105deg,#fff,#cffafe,#67e8f9,#38bdf8);
+    box-shadow:
+        0 12px 35px rgba(34,211,238,.22),
+        inset 0 1px rgba(255,255,255,.8);
+    transition:.3s;
+}
+
+.login-btn:before{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:80px;
+    right:-100px;
+    background:rgba(255,255,255,.7);
+    transform:skewX(-20deg);
+    animation:loginShine 3s infinite;
+}
+
+@keyframes loginShine{
+    0%,35%{right:-100px}
+    65%,100%{right:110%}
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:
+        0 18px 45px rgba(34,211,238,.32),
+        0 0 25px rgba(56,189,248,.15);
+}
+
+.login-error{
+    position:relative;
+    z-index:2;
+    min-height:20px;
+    text-align:center;
+    color:#fb7185;
+    font-size:12px;
+    margin-top:12px;
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+#app{
+    display:none;
+}
+
+.container{
+    width:min(1460px,calc(100% - 40px));
+    margin:auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--border2);
+    background:rgba(5,20,39,.72);
+    backdrop-filter:blur(24px);
+}
+
+body.light .header{
+    background:rgba(238,248,255,.78);
+}
+
+.header-inner{
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.brand-diamond{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    transform:rotate(45deg);
+    background:linear-gradient(135deg,#fff,#67e8f9,#2563eb);
+    box-shadow:0 0 28px rgba(56,189,248,.25);
+}
+
+.brand-diamond span{
+    transform:rotate(-45deg);
+    color:#06203c;
+    font-weight:900;
+}
+
+.brand-name{
+    font-weight:900;
+    color:var(--text);
+}
+
+.brand-name small{
+    display:block;
+    margin-top:2px;
+    color:var(--muted);
+    font:9px Inter,sans-serif;
+    letter-spacing:2px;
+}
+
+.header-actions{
+    display:flex;
+    gap:9px;
+}
+
+.icon-btn{
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:14px;
+    color:var(--text);
+    background:var(--panel);
+    cursor:pointer;
+    transition:.25s;
+}
+
+.icon-btn:hover{
+    transform:translateY(-2px);
+    border-color:rgba(56,189,248,.55);
+    box-shadow:0 8px 25px rgba(37,99,235,.12);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    padding:45px 0 25px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.4fr .6fr;
+    gap:20px;
+}
+
+.hero-card{
+    position:relative;
+    min-height:315px;
+    padding:40px;
+    border:1px solid var(--border);
+    border-radius:32px;
+    overflow:hidden;
+    background:
+        linear-gradient(135deg,rgba(15,50,86,.78),rgba(7,27,52,.76)),
+        radial-gradient(circle at 82% 35%,rgba(56,189,248,.12),transparent 30%);
+    box-shadow:var(--shadow);
+}
+
+.hero-card:after{
+    content:"";
+    position:absolute;
+    width:480px;
+    height:480px;
+    right:-240px;
+    top:-190px;
+    border:1px solid rgba(125,211,252,.10);
+    border-radius:50%;
+    box-shadow:
+        0 0 0 45px rgba(56,189,248,.025),
+        0 0 0 90px rgba(56,189,248,.018);
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    margin-bottom:19px;
+    border:1px solid rgba(56,189,248,.24);
+    border-radius:999px;
+    background:rgba(56,189,248,.07);
+    color:#a5f3fc;
+    font-size:11px;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 15px var(--green);
+    animation:statusBlink 1.7s infinite;
+}
+
+@keyframes statusBlink{
+    50%{opacity:.4}
+}
+
+.hero h1{
+    position:relative;
+    z-index:2;
+    font:900 clamp(38px,5.3vw,70px) Inter,sans-serif;
+    line-height:1;
+    letter-spacing:-3px;
+    margin-bottom:21px;
+}
+
+.gradient-text{
+    background:linear-gradient(100deg,#fff,#dffaff,#67e8f9,#38bdf8);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    position:relative;
+    z-index:2;
+    max-width:790px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:2.05;
+}
+
+.hero-side{
+    display:grid;
+    grid-template-rows:1fr 1fr;
+    gap:20px;
+}
+
+.mini-stat{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:27px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:var(--panel);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+
+.mini-stat span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.mini-stat strong{
+    margin-top:8px;
+    color:var(--text);
+    font:900 30px Inter,sans-serif;
+}
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+.section{
+    padding:20px 0;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:15px;
+    margin-bottom:17px;
+}
+
+.section-title{
+    color:var(--text);
+    font-size:22px;
+    font-weight:900;
+}
+
+.section-desc{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.glass{
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:
+        linear-gradient(145deg,rgba(18,52,88,.66),rgba(8,29,54,.72));
+    backdrop-filter:blur(22px);
+    box-shadow:0 22px 70px rgba(0,0,0,.17);
+}
+
+body.light .glass{
+    background:rgba(255,255,255,.68);
+    box-shadow:0 22px 60px rgba(37,99,235,.08);
+}
+
+/* =========================================================
+   STRATEGY
+========================================================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.strategy-card{
+    position:relative;
+    min-height:200px;
+    padding:24px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.strategy-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(56,189,248,.42);
+    box-shadow:0 25px 70px rgba(37,99,235,.13);
+}
+
+.card-number{
+    position:absolute;
+    top:7px;
+    left:16px;
+    color:rgba(125,211,252,.09);
+    font:900 68px Inter,sans-serif;
+}
+
+.card-icon{
+    width:47px;
+    height:47px;
+    display:grid;
+    place-items:center;
+    margin-bottom:16px;
+    border:1px solid rgba(56,189,248,.18);
+    border-radius:15px;
+    color:#a5f3fc;
+    background:rgba(56,189,248,.07);
+    font-size:20px;
+}
+
+.strategy-card h3{
+    margin-bottom:8px;
+    font-size:15px;
+}
+
+.strategy-card p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+}
+
+/* =========================================================
+   FLOW
+========================================================= */
+
+.flow{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.flow-step{
+    position:relative;
+    padding:24px 18px;
+    text-align:center;
+    border:1px solid var(--border);
+    border-radius:22px;
+    background:var(--panel);
+    transition:.3s;
+}
+
+.flow-step:hover{
+    transform:translateY(-5px);
+    border-color:rgba(56,189,248,.4);
+}
+
+.flow-num{
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 12px;
+    border-radius:50%;
+    color:#05203a;
+    font:900 13px Inter,sans-serif;
+    background:linear-gradient(135deg,#fff,#67e8f9,#38bdf8);
+    box-shadow:0 0 25px rgba(56,189,248,.18);
+}
+
+.flow-step h4{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.flow-step p{
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* =========================================================
+   CONFIRMATION CORE
+========================================================= */
+
+.confirm-card{
+    position:relative;
+    padding:30px;
+    overflow:hidden;
+}
+
+.confirm-card:before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    top:-250px;
+    left:-100px;
+    border-radius:50%;
+    background:rgba(37,99,235,.10);
+    filter:blur(45px);
+    pointer-events:none;
+}
+
+.confirm-top{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.confirm-main-title{
+    font-size:22px;
+    font-weight:900;
+}
+
+.confirm-main-sub{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+/* Floating percentage orb */
+
+.confirm-orb{
+    position:relative;
+    width:115px;
+    height:115px;
+    flex:0 0 115px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at center,rgba(10,34,63,.95) 52%,transparent 53%),
+        conic-gradient(#38bdf8 0deg,#2563eb 0deg,rgba(125,211,252,.08) 0deg);
+    box-shadow:
+        0 0 35px rgba(56,189,248,.16),
+        inset 0 0 25px rgba(56,189,248,.06);
+    transition:.5s;
+}
+
+body.light .confirm-orb{
+    background:
+        radial-gradient(circle at center,#f8fdff 52%,transparent 53%),
+        conic-gradient(#2563eb 0deg,#38bdf8 0deg,rgba(37,99,235,.08) 0deg);
+}
+
+.confirm-orb:before{
+    content:"";
+    position:absolute;
+    inset:-7px;
+    border:1px solid rgba(103,232,249,.15);
+    border-radius:50%;
+    animation:orbSpin 8s linear infinite;
+}
+
+@keyframes orbSpin{
+    to{transform:rotate(360deg)}
+}
+
+.confirm-orb-value{
+    position:relative;
+    z-index:2;
+    font:900 24px Inter,sans-serif;
+    color:#a5f3fc;
+}
+
+.confirm-orb-label{
+    position:absolute;
+    bottom:19px;
+    color:var(--muted);
+    font-size:7px;
+    letter-spacing:1px;
+}
+
+/* Progress */
+
+.confirm-progress{
+    position:relative;
+    z-index:2;
+    height:8px;
+    margin:25px 0 19px;
+    overflow:hidden;
+    border-radius:99px;
+    background:rgba(255,255,255,.06);
+}
+
+.confirm-progress-bar{
+    width:0%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,#2563eb,#38bdf8,#a5f3fc);
+    box-shadow:0 0 18px rgba(56,189,248,.6);
+    transition:width .65s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Confirmation choices */
+
+.confirm-choices{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:11px;
+}
+
+.confirm-option{
+    position:relative;
+    min-height:125px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 9px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    cursor:pointer;
+    overflow:hidden;
+    background:rgba(255,255,255,.025);
+    transition:
+        transform .35s,
+        border-color .35s,
+        background .35s,
+        box-shadow .35s;
+}
+
+.confirm-option input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.confirm-option:before{
+    content:"";
+    position:absolute;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:rgba(56,189,248,.0);
+    filter:blur(15px);
+    transition:.4s;
+}
+
+.confirm-option:hover{
+    transform:translateY(-5px);
+    border-color:rgba(56,189,248,.42);
+    background:rgba(56,189,248,.045);
+}
+
+.confirm-option.active{
+    transform:translateY(-5px);
+    border-color:rgba(103,232,249,.7);
+    background:
+        linear-gradient(145deg,rgba(56,189,248,.14),rgba(37,99,235,.06));
+    box-shadow:
+        0 12px 35px rgba(37,99,235,.16),
+        0 0 25px rgba(56,189,248,.09),
+        inset 0 1px rgba(255,255,255,.10);
+}
+
+.confirm-option.active:before{
+    background:rgba(56,189,248,.25);
+    animation:choicePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes choicePulse{
+    0%,100%{transform:scale(.8);opacity:.5}
+    50%{transform:scale(1.4);opacity:.9}
+}
+
+.confirm-option-icon{
+    position:relative;
+    z-index:2;
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(125,211,252,.15);
+    border-radius:14px;
+    color:#a5f3fc;
+    background:rgba(56,189,248,.06);
+    font-size:18px;
+    transition:.35s;
+}
+
+.confirm-option.active .confirm-option-icon{
+    color:#04203a;
+    background:linear-gradient(135deg,#fff,#67e8f9,#38bdf8);
+    box-shadow:0 0 25px rgba(56,189,248,.3);
+    transform:scale(1.08);
+}
+
+.confirm-option-title{
+    position:relative;
+    z-index:2;
+    font-size:11px;
+    font-weight:800;
+}
+
+.confirm-option-state{
+    position:relative;
+    z-index:2;
+    color:var(--muted);
+    font-size:8px;
+}
+
+.confirm-option.active .confirm-option-state{
+    color:#67e8f9;
+}
+
+.confirm-unlock{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:18px;
+    min-height:48px;
+    padding:10px 15px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    color:var(--muted);
+    background:rgba(255,255,255,.025);
+    font-size:11px;
+    transition:.5s;
+}
+
+.confirm-unlock.unlocked{
+    color:#05203a;
+    border-color:rgba(103,232,249,.55);
+    background:linear-gradient(100deg,#fff,#a5f3fc,#38bdf8);
+    box-shadow:0 0 35px rgba(56,189,248,.25);
+    animation:unlockPop .7s cubic-bezier(.2,1.4,.4,1);
+}
+
+@keyframes unlockPop{
+    0%{transform:scale(.95);opacity:.5}
+    65%{transform:scale(1.03)}
+    100%{transform:scale(1);opacity:1}
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.journal-layout{
+    display:grid;
+    grid-template-columns:1fr .42fr;
+    gap:18px;
+}
+
+.journal-card{
+    padding:28px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.form-group label{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.input,
+.select,
+.number-input,
+.textarea{
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:14px;
+    outline:none;
+    color:var(--text);
+    background:rgba(255,255,255,.035);
+    transition:.25s;
+}
+
+.input,
+.select,
+.number-input{
+    height:45px;
+    padding:0 12px;
+}
+
+.number-input{
+    direction:ltr;
+    text-align:left;
+}
+
+.textarea{
+    min-height:100px;
+    padding:12px;
+    resize:vertical;
+}
+
+.input:focus,
+.select:focus,
+.number-input:focus,
+.textarea:focus{
+    border-color:rgba(56,189,248,.6);
+    box-shadow:0 0 0 4px rgba(56,189,248,.06);
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.primary{
+    min-height:48px;
+    padding:0 22px;
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:14px;
+    cursor:pointer;
+    color:#05203b;
+    font-weight:900;
+    background:linear-gradient(105deg,#fff,#cffafe,#67e8f9,#38bdf8);
+    box-shadow:0 10px 30px rgba(56,189,248,.16);
+    transition:.25s;
+}
+
+.primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 15px 38px rgba(56,189,248,.25);
+}
+
+.secondary{
+    min-height:48px;
+    padding:0 20px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    cursor:pointer;
+    color:var(--text);
+    background:rgba(255,255,255,.035);
+    transition:.25s;
+}
+
+.secondary:hover{
+    border-color:rgba(56,189,248,.4);
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   LOCK
+========================================================= */
+
+.lock-box{
+    position:relative;
+    min-height:245px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    border-style:solid;
+}
+
+.lock-box:before,
+.lock-box:after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.lock-box:before{
+    width:240px;
+    height:240px;
+    border:1px solid rgba(56,189,248,.10);
+    animation:lockOrbit 8s linear infinite;
+}
+
+.lock-box:after{
+    width:160px;
+    height:160px;
+    border:1px dashed rgba(103,232,249,.10);
+    animation:lockOrbit 5s linear infinite reverse;
+}
+
+@keyframes lockOrbit{
+    to{transform:rotate(360deg)}
+}
+
+.lock-icon{
+    position:relative;
+    z-index:2;
+    width:65px;
+    height:65px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(56,189,248,.2);
+    border-radius:20px;
+    color:#67e8f9;
+    background:rgba(56,189,248,.06);
+    box-shadow:0 0 30px rgba(56,189,248,.12);
+    font-size:28px;
+    animation:lockFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes lockFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+
+.lock-box h3{
+    position:relative;
+    z-index:2;
+    margin-top:15px;
+    font-size:18px;
+}
+
+.lock-box p{
+    position:relative;
+    z-index:2;
+    max-width:520px;
+    margin-top:6px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+}
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+.calculator{
+    padding:28px;
+}
+
+.calc-result{
+    margin-top:19px;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:21px;
+    background:
+        radial-gradient(circle at top right,rgba(34,211,238,.10),transparent 40%),
+        rgba(255,255,255,.025);
+}
+
+.calc-label{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.calc-main{
+    margin-top:4px;
+    color:#67e8f9;
+    font:900 38px Inter,sans-serif;
+}
+
+.calc-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+    margin-top:15px;
+}
+
+.calc-box{
+    padding:13px;
+    border:1px solid var(--border2);
+    border-radius:14px;
+    color:var(--muted);
+    font-size:9px;
+    background:rgba(255,255,255,.025);
+}
+
+.calc-box strong{
+    display:block;
+    margin-top:5px;
+    color:var(--text);
+    font:800 16px Inter,sans-serif;
+}
+
+.quick-rule{
+    padding:13px;
+    margin-top:9px;
+    border:1px solid var(--border2);
+    border-radius:13px;
+    color:var(--muted);
+    background:rgba(255,255,255,.025);
+    font-size:10px;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+}
+
+.stat{
+    position:relative;
+    overflow:hidden;
+    padding:19px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--panel);
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.35);
+}
+
+.stat span{
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.stat strong{
+    display:block;
+    margin-top:7px;
+    color:var(--text);
+    font:900 21px Inter,sans-serif;
+}
+
+.stat small{
+    display:block;
+    margin-top:4px;
+    color:var(--muted);
+    font-size:8px;
+}
+
+.profit{
+    color:#34d399!important;
+}
+
+.loss{
+    color:#fb7185!important;
+}
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.chart-card{
+    padding:25px;
+}
+
+.chart{
+    width:100%;
+    height:350px;
+    position:relative;
+}
+
+#equityChart{
+    width:100%;
+    height:100%;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrap{
+    overflow:auto;
+    border:1px solid var(--border);
+    border-radius:23px;
+}
+
+table{
+    width:100%;
+    min-width:1150px;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:13px 12px;
+    border-bottom:1px solid var(--border2);
+    text-align:right;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+th{
+    color:#8fe8ff;
+    font-weight:800;
+    background:rgba(56,189,248,.035);
+}
+
+td{
+    color:var(--muted);
+}
+
+tr:last-child td{
+    border-bottom:0;
+}
+
+.delete-btn{
+    padding:6px 10px;
+    border:1px solid rgba(251,113,133,.2);
+    border-radius:9px;
+    color:#fb7185;
+    background:rgba(251,113,133,.05);
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:rgba(251,113,133,.12);
+}
+
+/* =========================================================
+   EXPORT
+========================================================= */
+
+.export-bar{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    left:24px;
+    bottom:24px;
+    z-index:6000;
+    max-width:330px;
+    padding:14px 18px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    color:#fff;
+    background:rgba(5,23,44,.94);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+    opacity:0;
+    transform:translateY(120px);
+    pointer-events:none;
+    transition:.35s;
+    font-size:11px;
+}
+
+.toast.show{
+    opacity:1;
+    transform:none;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+    padding:45px 0 30px;
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.footer strong{
+    color:#67e8f9;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1150px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero-grid,
+    .journal-layout{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .confirm-choices{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:760px){
+    .container{
+        width:calc(100% - 22px);
+    }
+
+    .header{
+        position:relative;
+    }
+
+    .hero{
+        padding-top:25px;
+    }
+
+    .hero-card{
+        padding:27px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:12px;
+    }
+
+    .cards,
+    .flow,
+    .form-grid,
+    .stats,
+    .confirm-choices{
+        grid-template-columns:1fr;
+    }
+
+    .confirm-top{
+        align-items:center;
+    }
+
+    .confirm-orb{
+        width:90px;
+        height:90px;
+        flex-basis:90px;
+    }
+
+    .confirm-orb-value{
+        font-size:19px;
+    }
+
+    .journal-card,
+    .calculator,
+    .confirm-card{
+        padding:20px;
+    }
+
+    .section-title{
+        font-size:19px;
+    }
+
+    .header-inner{
+        min-height:65px;
+    }
+
+    .brand-name{
+        font-size:12px;
+    }
+
+    .brand-diamond{
+        width:38px;
+        height:38px;
+    }
+
+    .login-card{
+        padding:30px 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     SPACE BACKGROUND
+========================================================= -->
+
+<div class="space-bg">
+    <div class="space-grid"></div>
+    <div class="stars"></div>
+    <div class="planet one"></div>
+    <div class="planet two"></div>
+    <div class="planet three"></div>
+</div>
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<div id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+
+            <div class="login-diamond">
+                <span>◆</span>
+            </div>
+
+            <div class="login-brand-text">
+                <strong>DARK DIAMOND</strong>
+                <small>TRADING SYSTEM</small>
+            </div>
+
+        </div>
+
+        <div class="login-title">
+            ورود به سیستم
+        </div>
+
+        <div class="login-sub">
+            پنل حرفه‌ای تحلیل و ژورنال معاملات
+        </div>
+
+        <div class="login-field">
+            <label>نام کاربری</label>
+            <input
+                id="username"
+                class="login-input"
+                autocomplete="off"
+                placeholder="Username">
+        </div>
+
+        <div class="login-field">
+            <label>رمز عبور</label>
+            <input
+                id="password"
+                class="login-input"
+                type="password"
+                placeholder="Password">
+        </div>
+
+        <button class="login-btn" onclick="login()">
+            ورود به DARK DIAMOND
+        </button>
+
+        <div id="loginError" class="login-error"></div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     APP
+========================================================= -->
+
+<div id="app">
+
+<header class="header">
+
+    <div class="container">
+
+        <div class="header-inner">
+
+            <div class="brand">
+
+                <div class="brand-diamond">
+                    <span>◆</span>
+                </div>
+
+                <div class="brand-name">
+                    دارک الماس
+                    <small>DARK DIAMOND JOURNAL</small>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="icon-btn"
+                    onclick="toggleTheme()"
+                    title="تغییر تم">
+                    ☼
+                </button>
+
+                <button
+                    class="icon-btn"
+                    onclick="logout()"
+                    title="خروج">
+                    ↪
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+    <div class="hero-grid">
+
+        <div class="hero-card">
+
+            <div class="badge">
+                <span class="status-dot"></span>
+                سیستم تحلیل فعال
+            </div>
+
+            <h1>
+                <span class="gradient-text">
+                    DARK DIAMOND
+                </span>
+                <br>
+                Trading Journal
+            </h1>
+
+            <p>
+                سیستم ثبت و تحلیل معاملات بر پایه ساختار
+                دارک الماس. ابتدا جهت بازار و ناحیه معتبر
+                مشخص می‌شود، سپس پولبک در تایم‌فریم سه دقیقه
+                و تأیید نهایی در یک دقیقه بررسی می‌شود.
+                ژورنال تنها پس از رسیدن سیستم تأیید به حداقل
+                ۸۰ درصد فعال خواهد شد.
+            </p>
+
+        </div>
+
+        <div class="hero-side">
+
+            <div class="mini-stat">
+                <span>دارایی اصلی</span>
+                <strong>XAUUSD</strong>
+            </div>
+
+            <div class="mini-stat">
+                <span>ساختار ورود</span>
+                <strong>3M → 1M</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     STRATEGY CATALOG
+========================================================= -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+            <div class="section-title">
+                کاتالوگ استراتژی دارک الماس
+            </div>
+
+            <div class="section-desc">
+                ساختار تصمیم‌گیری پیش از ثبت معامله
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="glass strategy-card">
+
+            <div class="card-number">01</div>
+
+            <div class="card-icon">◈</div>
+
+            <h3>
+                شناسایی ناحیه
+            </h3>
+
+            <p>
+                ابتدا ناحیه معتبر و قابل اتکا در بازار
+                شناسایی می‌شود. بدون وجود ناحیه مشخص،
+                سناریوی معامله کامل نیست.
+            </p>
+
+        </div>
+
+        <div class="glass strategy-card">
+
+            <div class="card-number">02</div>
+
+            <div class="card-icon">◌</div>
+
+            <h3>
+                پولبک 3M
+            </h3>
+
+            <p>
+                پس از برخورد قیمت با ناحیه، رفتار قیمت
+                در تایم‌فریم سه دقیقه بررسی می‌شود تا
+                پولبک و واکنش مناسب شکل بگیرد.
+            </p>
+
+        </div>
+
+        <div class="glass strategy-card">
+
+            <div class="card-number">03</div>
+
+            <div class="card-icon">◇</div>
+
+            <h3>
+                تأیید 1M
+            </h3>
+
+            <p>
+                پس از شکل‌گیری شرایط مناسب در سه دقیقه،
+                تایم‌فریم یک دقیقه برای تأیید نهایی
+                سناریوی ورود بررسی می‌شود.
+            </p>
+
+        </div>
+
+        <div class="glass strategy-card">
+
+            <div class="card-number">04</div>
+
+            <div class="card-icon">◆</div>
+
+            <h3>
+                ورود کنترل‌شده
+            </h3>
+
+            <p>
+                ورود زمانی ثبت می‌شود که جهت بازار،
+                ناحیه، 3M، 1M و مدیریت سرمایه در
+                وضعیت قابل قبول قرار گرفته باشند.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     FLOW
+========================================================= -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+            <div class="section-title">
+                مسیر تصمیم‌گیری
+            </div>
+
+            <div class="section-desc">
+                ترتیب منطقی تحلیل از بازار تا ورود
+            </div>
+        </div>
+
+    </div>
+
+    <div class="flow">
+
+        <div class="flow-step">
+
+            <div class="flow-num">01</div>
+
+            <h4>جهت بازار</h4>
+
+            <p>
+                تعیین جهت غالب بازار
+            </p>
+
+        </div>
+
+        <div class="flow-step">
+
+            <div class="flow-num">02</div>
+
+            <h4>ناحیه معتبر</h4>
+
+            <p>
+                پیدا کردن ناحیه مناسب
+            </p>
+
+        </div>
+
+        <div class="flow-step">
+
+            <div class="flow-num">03</div>
+
+            <h4>پولبک 3M</h4>
+
+            <p>
+                بررسی واکنش و تثبیت
+            </p>
+
+        </div>
+
+        <div class="flow-step">
+
+            <div class="flow-num">04</div>
+
+            <h4>تأیید 1M</h4>
+
+            <p>
+                تأیید نهایی ورود
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     CONFIRMATION CORE
+========================================================= -->
+
+<section class="section">
+
+    <div class="glass confirm-card">
+
+        <div class="confirm-top">
+
+            <div>
+
+                <div class="confirm-main-title">
+                    موتور تأیید معامله
+                </div>
+
+                <div class="confirm-main-sub">
+                    تمام انتخاب‌ها اختیاری هستند؛
+                    برای بازشدن ژورنال حداقل ۸۰٪ لازم است.
+                </div>
+
+            </div>
+
+            <div
+                class="confirm-orb"
+                id="confirmOrb">
+
+                <div
+                    class="confirm-orb-value"
+                    id="confirmPercent">
+                    0%
+                </div>
+
+                <div class="confirm-orb-label">
+                    CONFIRMATION
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="confirm-progress">
+            <div
+                id="progressBar"
+                class="confirm-progress-bar">
+            </div>
+        </div>
+
+        <div class="confirm-choices">
+
+            <label class="confirm-option">
+
+                <input
+                    type="checkbox"
+                    class="confirm">
+
+                <div class="confirm-option-icon">
+                    ◈
+                </div>
+
+                <div class="confirm-option-title">
+                    ناحیه معتبر
+                </div>
+
+                <div class="confirm-option-state">
+                    انتخاب نشده
+                </div>
+
+            </label>
+
+            <label class="confirm-option">
+
+                <input
+                    type="checkbox"
+                    class="confirm">
+
+                <div class="confirm-option-icon">
+                    ◌
+                </div>
+
+                <div class="confirm-option-title">
+                    تأیید 3 دقیقه
+                </div>
+
+                <div class="confirm-option-state">
+                    انتخاب نشده
+                </div>
+
+            </label>
+
+            <label class="confirm-option">
+
+                <input
+                    type="checkbox"
+                    class="confirm">
+
+                <div class="confirm-option-icon">
+                    ◇
+                </div>
+
+                <div class="confirm-option-title">
+                    تأیید 1 دقیقه
+                </div>
+
+                <div class="confirm-option-state">
+                    انتخاب نشده
+                </div>
+
+            </label>
+
+            <label class="confirm-option">
+
+                <input
+                    type="checkbox"
+                    class="confirm">
+
+                <div class="confirm-option-icon">
+                    ↑
+                </div>
+
+                <div class="confirm-option-title">
+                    جهت بازار
+                </div>
+
+                <div class="confirm-option-state">
+                    انتخاب نشده
+                </div>
+
+            </label>
+
+            <label class="confirm-option">
+
+                <input
+                    type="checkbox"
+                    class="confirm">
+
+                <div class="confirm-option-icon">
+                    $
+                </div>
+
+                <div class="confirm-option-title">
+                    مدیریت سرمایه
+                </div>
+
+                <div class="confirm-option-state">
+                    انتخاب نشده
+                </div>
+
+            </label>
+
+        </div>
+
+        <div
+            id="unlockMessage"
+            class="confirm-unlock">
+
+            🔒 ژورنال قفل است • حداقل ۸۰٪ تأیید لازم است
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     CALCULATOR
+========================================================= -->
+
+<section class="section">
+
+    <div class="journal-layout">
+
+        <div class="glass calculator">
+
+            <div class="section-head">
+
+                <div>
+
+                    <div class="section-title">
+                        ماشین حساب XAUUSD
+                    </div>
+
+                    <div class="section-desc">
+                        محاسبه ریسک و حجم پیشنهادی
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        سرمایه حساب ($)
+                    </label>
+
+                    <input
+                        id="calcBalance"
+                        class="number-input"
+                        type="number"
+                        value="10000">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        درصد ریسک
+                    </label>
+
+                    <input
+                        id="calcRisk"
+                        class="number-input"
+                        type="number"
+                        value="1"
+                        step=".1">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        استاپ (پیپ)
+                    </label>
+
+                    <input
+                        id="calcStop"
+                        class="number-input"
+                        type="number"
+                        value="100">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        ارزش هر پیپ در 1 لات
+                    </label>
+
+                    <input
+                        id="calcPipValue"
+                        class="number-input"
+                        type="number"
+                        value="10"
+                        step=".01">
+
+                </div>
+
+            </div>
+
+            <button
+                class="primary"
+                style="margin-top:16px"
+                onclick="calculateLot()">
+
+                محاسبه حجم پیشنهادی
+
+            </button>
+
+            <div class="calc-result">
+
+                <div class="calc-label">
+                    حجم پیشنهادی
+                </div>
+
+                <div
+                    id="lotResult"
+                    class="calc-main">
+                    0.00
+                </div>
+
+                <div class="calc-grid">
+
+                    <div class="calc-box">
+                        مبلغ ریسک
+                        <strong id="riskMoney">
+                            $0.00
+                        </strong>
+                    </div>
+
+                    <div class="calc-box">
+                        فاصله استاپ
+                        <strong id="stopDisplay">
+                            0 pip
+                        </strong>
+                    </div>
+
+                    <div class="calc-box">
+                        ریسک یک لات
+                        <strong id="oneLotRisk">
+                            $0.00
+                        </strong>
+                    </div>
+
+                    <div class="calc-box">
+                        ارزش هر پیپ
+                        <strong id="pipDisplay">
+                            $10.00
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="glass calculator">
+
+            <div class="section-title">
+                قوانین ثبت
+            </div>
+
+            <div class="quick-rule">
+                ◈ جهت بازار مشخص باشد
+            </div>
+
+            <div class="quick-rule">
+                ◈ ناحیه معتبر مشخص باشد
+            </div>
+
+            <div class="quick-rule">
+                ◈ پولبک 3M بررسی شود
+            </div>
+
+            <div class="quick-rule">
+                ◈ تأیید 1M دریافت شود
+            </div>
+
+            <div class="quick-rule">
+                ◈ مدیریت سرمایه رعایت شود
+            </div>
+
+            <div class="quick-rule">
+                ◈ حداقل ۸۰٪ برای بازشدن ژورنال
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     JOURNAL
+========================================================= -->
+
+<section
+    class="section"
+    id="journalSection">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="section-title">
+                ژورنال معاملات
+            </div>
+
+            <div class="section-desc">
+                ثبت معامله فقط بعد از عبور از آستانه تأیید
+            </div>
+
+        </div>
+
+    </div>
+
+    <div
+        id="journalLocked"
+        class="lock-box glass">
+
+        <div class="lock-icon">
+            🔒
+        </div>
+
+        <h3>
+            ژورنال قفل است
+        </h3>
+
+        <p>
+            حداقل ۸۰٪ از سیستم تأیید را فعال کن.
+            پنج تأیید در اختیار توست و لازم نیست
+            همه آن‌ها انتخاب شوند.
+        </p>
+
+    </div>
+
+    <div
+        id="journalForm"
+        class="glass journal-card"
+        style="display:none">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    تاریخ
+                </label>
+
+                <input
+                    id="tradeDate"
+                    class="input"
+                    type="date">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    نوع معامله
+                </label>
+
+                <select
+                    id="tradeSide"
+                    class="select">
+
+                    <option value="BUY">
+                        BUY / خرید
+                    </option>
+
+                    <option value="SELL">
+                        SELL / فروش
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    حجم
+                </label>
+
+                <input
+                    id="tradeLot"
+                    class="number-input"
+                    type="number"
+                    step=".01"
+                    placeholder="0.10">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    قیمت ورود
+                </label>
+
+                <input
+                    id="entry"
+                    class="number-input"
+                    type="number"
+                    step=".01">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    حد ضرر
+                </label>
+
+                <input
+                    id="stopLoss"
+                    class="number-input"
+                    type="number"
+                    step=".01">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    حد سود
+                </label>
+
+                <input
+                    id="takeProfit"
+                    class="number-input"
+                    type="number"
+                    step=".01">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    قیمت خروج
+                </label>
+
+                <input
+                    id="exitPrice"
+                    class="number-input"
+                    type="number"
+                    step=".01">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    نتیجه معامله ($)
+                </label>
+
+                <input
+                    id="tradePnL"
+                    class="number-input"
+                    type="number"
+                    step=".01">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    درصد ریسک
+                </label>
+
+                <input
+                    id="tradeRisk"
+                    class="number-input"
+                    type="number"
+                    step=".1"
+                    value="1">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    امتیاز تأیید
+                </label>
+
+                <input
+                    id="tradeConfirm"
+                    class="number-input"
+                    type="number"
+                    readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    نتیجه
+                </label>
+
+                <select
+                    id="tradeResult"
+                    class="select">
+
+                    <option value="WIN">
+                        WIN / برد
+                    </option>
+
+                    <option value="LOSS">
+                        LOSS / باخت
+                    </option>
+
+                    <option value="BE">
+                        BREAK EVEN
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group full">
+
+                <label>
+                    توضیحات و تحلیل معامله
+                </label>
+
+                <textarea
+                    id="tradeNote"
+                    class="textarea"
+                    placeholder="سناریو، ناحیه، واکنش 3M، تأیید 1M و مدیریت معامله را ثبت کن..."></textarea>
+
+            </div>
+
+            <div class="form-group full">
+
+                <div
+                    style="display:flex;gap:9px;flex-wrap:wrap">
+
+                    <button
+                        class="primary"
+                        onclick="addTrade()">
+
+                        + ثبت معامله
+
+                    </button>
+
+                    <button
+                        class="secondary"
+                        onclick="clearTradeForm()">
+
+                        پاک کردن فرم
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="section-title">
+                داشبورد عملکرد
+            </div>
+
+            <div class="section-desc">
+                آمار زنده تمام معاملات ثبت‌شده
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>تعداد معاملات</span>
+            <strong id="totalTrades">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>برد</span>
+            <strong id="wins">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>باخت</span>
+            <strong id="losses">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Win Rate</span>
+            <strong id="winRate">0%</strong>
+        </div>
+
+        <div class="stat">
+            <span>برایند</span>
+            <strong id="netPnL">$0.00</strong>
+        </div>
+
+        <div class="stat">
+            <span>میانگین R:R</span>
+            <strong id="avgRR">0.00</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     EXTRA PERFORMANCE
+========================================================= -->
+
+<section class="section">
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>میانگین سود</span>
+            <strong id="avgWin">$0</strong>
+        </div>
+
+        <div class="stat">
+            <span>میانگین زیان</span>
+            <strong id="avgLoss">$0</strong>
+        </div>
+
+        <div class="stat">
+            <span>بهترین معامله</span>
+            <strong id="bestTrade">$0</strong>
+        </div>
+
+        <div class="stat">
+            <span>بدترین معامله</span>
+            <strong id="worstTrade">$0</strong>
+        </div>
+
+        <div class="stat">
+            <span>میانگین ریسک</span>
+            <strong id="avgRisk">0%</strong>
+        </div>
+
+        <div class="stat">
+            <span>Profit Factor</span>
+            <strong id="profitFactor">0.00</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     EQUITY
+========================================================= -->
+
+<section class="section">
+
+    <div class="glass chart-card">
+
+        <div class="section-head">
+
+            <div>
+
+                <div class="section-title">
+                    نمودار Equity / برایند
+                </div>
+
+                <div class="section-desc">
+                    مسیر سود و زیان تجمعی معاملات
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="chart">
+            <canvas id="equityChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     TABLE
+========================================================= -->
+
+<section class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="section-title">
+                جدول کامل معاملات
+            </div>
+
+            <div class="section-desc">
+                تمام اطلاعات در localStorage ذخیره می‌شوند.
+            </div>
+
+        </div>
+
+        <div class="export-bar">
+
+            <button
+                class="secondary"
+                onclick="exportCSV()">
+
+                📤 Excel / CSV
+
+            </button>
+
+            <button
+                class="secondary"
+                onclick="exportPDF()">
+
+                📄 PDF
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>تاریخ</th>
+                    <th>نوع</th>
+                    <th>حجم</th>
+                    <th>ورود</th>
+                    <th>خروج</th>
+                    <th>SL</th>
+                    <th>TP</th>
+                    <th>R:R</th>
+                    <th>تأیید</th>
+                    <th>ریسک</th>
+                    <th>P/L</th>
+                    <th>نتیجه</th>
+                    <th>عملیات</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tradeTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <strong>DARK DIAMOND</strong>
+    <br>
+    XAUUSD • Trading Journal • 3M → 1M
+
+</footer>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   DARK DIAMOND ENGINE
+========================================================= */
+
+"use strict";
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+const LOGIN_USER = "Amir1212";
+const LOGIN_PASS = "Amir1212";
+
+function login(){
+
+    const user = document
+        .getElementById("username")
+        .value
+        .trim();
+
+    const pass = document
+        .getElementById("password")
+        .value;
+
+    const error = document
+        .getElementById("loginError");
+
+    if(user === LOGIN_USER && pass === LOGIN_PASS){
+
+        document
+            .getElementById("loginScreen")
+            .style.display = "none";
+
+        document
+            .getElementById("app")
+            .style.display = "block";
+
+        error.textContent = "";
+
+        showToast("ورود به Dark Diamond موفق بود");
+
+        initializeApp();
+
+    }else{
+
+        error.textContent =
+            "نام کاربری یا رمز عبور صحیح نیست.";
+
+        document
+            .getElementById("password")
+            .value = "";
+
+    }
+
+}
+
+function logout(){
+
+    document
+        .getElementById("app")
+        .style.display = "none";
+
+    document
+        .getElementById("loginScreen")
+        .style.display = "flex";
+
+    document
+        .getElementById("username")
+        .value = "";
+
+    document
+        .getElementById("password")
+        .value = "";
+
+}
+
+/* Enter login */
+
+document.addEventListener("keydown",function(event){
+
+    if(
+        event.key === "Enter" &&
+        document.getElementById("loginScreen").style.display !== "none"
+    ){
+
+        login();
+
+    }
+
+});
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function toggleTheme(){
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "darkDiamondTheme",
+        document.body.classList.contains("light")
+            ? "light"
+            : "dark"
+    );
+
+    drawChart();
+
+}
+
+function loadTheme(){
+
+    const theme =
+        localStorage.getItem("darkDiamondTheme");
+
+    if(theme === "light"){
+
+        document.body.classList.add("light");
+
+    }
+
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer = null;
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },2700);
+
+}
+
+/* =========================================================
+   CONFIRMATION SYSTEM
+========================================================= */
+
+let confirmationsInitialized = false;
+
+function setupConfirmations(){
+
+    if(confirmationsInitialized){
+        updateConfirmations();
+        return;
+    }
+
+    const inputs =
+        document.querySelectorAll(".confirm");
+
+    inputs.forEach(function(input){
+
+        input.addEventListener(
+            "change",
+            function(){
+
+                const option =
+                    input.closest(".confirm-option");
+
+                if(option){
+
+                    option.classList.toggle(
+                        "active",
+                        input.checked
+                    );
+
+                    const state =
+                        option.querySelector(
+                            ".confirm-option-state"
+                        );
+
+                    if(state){
+
+                        state.textContent =
+                            input.checked
+                                ? "تأیید شد ✓"
+                                : "انتخاب نشده";
+
+                    }
+
+                }
+
+                updateConfirmations();
+
+            }
+        );
+
+    });
+
+    confirmationsInitialized = true;
+
+    updateConfirmations();
+
+}
+
+function getConfirmationPercent(){
+
+    const total =
+        document.querySelectorAll(".confirm").length;
+
+    const checked =
+        document.querySelectorAll(
+            ".confirm:checked"
+        ).length;
+
+    if(total === 0){
+        return 0;
+    }
+
+    return Math.round(
+        (checked / total) * 100
+    );
+
+}
+
+function updateConfirmations(){
+
+    const percent =
+        getConfirmationPercent();
+
+    const checked =
+        document.querySelectorAll(
+            ".confirm:checked"
+        ).length;
+
+    const orb =
+        document.getElementById("confirmOrb");
+
+    const percentElement =
+        document.getElementById("confirmPercent");
+
+    const bar =
+        document.getElementById("progressBar");
+
+    const journalLocked =
+        document.getElementById("journalLocked");
+
+    const journalForm =
+        document.getElementById("journalForm");
+
+    const unlockMessage =
+        document.getElementById("unlockMessage");
+
+    if(percentElement){
+
+        percentElement.textContent =
+            percent + "%";
+
+    }
+
+    if(bar){
+
+        bar.style.width =
+            percent + "%";
+
+    }
+
+    if(orb){
+
+        const degrees =
+            percent * 3.6;
+
+        orb.style.background =
+            "radial-gradient(circle at center,rgba(10,34,63,.95) 52%,transparent 53%)," +
+            "conic-gradient(#38bdf8 0deg,#2563eb " +
+            degrees +
+            "deg,rgba(125,211,252,.08) " +
+            degrees +
+            "deg)";
+
+    }
+
+    const tradeConfirm =
+        document.getElementById("tradeConfirm");
+
+    if(tradeConfirm){
+
+        tradeConfirm.value = percent;
+
+    }
+
+    if(percent >= 80){
+
+        if(journalLocked){
+            journalLocked.style.display = "none";
+        }
+
+        if(journalForm){
+            journalForm.style.display = "block";
+        }
+
+        if(unlockMessage){
+
+            unlockMessage.classList.add("unlocked");
+
+            unlockMessage.innerHTML =
+                "🔓 ژورنال آزاد شد • " +
+                checked +
+                "/5 تأیید فعال • " +
+                percent +
+                "%";
+
+        }
+
+    }else{
+
+        if(journalLocked){
+            journalLocked.style.display = "flex";
+        }
+
+        if(journalForm){
+            journalForm.style.display = "none";
+        }
+
+        if(unlockMessage){
+
+            unlockMessage.classList.remove("unlocked");
+
+            unlockMessage.innerHTML =
+                "🔒 ژورنال قفل است • " +
+                checked +
+                "/5 تأیید • حداقل ۸۰٪ لازم است";
+
+        }
+
+    }
+
+}
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+function calculateLot(){
+
+    const balance =
+        Number(
+            document.getElementById(
+                "calcBalance"
+            ).value
+        ) || 0;
+
+    const risk =
+        Number(
+            document.getElementById(
+                "calcRisk"
+            ).value
+        ) || 0;
+
+    const stop =
+        Number(
+            document.getElementById(
+                "calcStop"
+            ).value
+        ) || 0;
+
+    const pipValue =
+        Number(
+            document.getElementById(
+                "calcPipValue"
+            ).value
+        ) || 0;
+
+    const riskMoney =
+        balance * (risk / 100);
+
+    const oneLotRisk =
+        stop * pipValue;
+
+    let lot = 0;
+
+    if(oneLotRisk > 0){
+
+        lot =
+            riskMoney / oneLotRisk;
+
+    }
+
+    const lotResult =
+        document.getElementById("lotResult");
+
+    const riskMoneyElement =
+        document.getElementById("riskMoney");
+
+    const stopDisplay =
+        document.getElementById("stopDisplay");
+
+    const oneLotRiskElement =
+        document.getElementById("oneLotRisk");
+
+    const pipDisplay =
+        document.getElementById("pipDisplay");
+
+    if(lotResult){
+
+        lotResult.textContent =
+            lot.toFixed(2);
+
+    }
+
+    if(riskMoneyElement){
+
+        riskMoneyElement.textContent =
+            "$" + riskMoney.toFixed(2);
+
+    }
+
+    if(stopDisplay){
+
+        stopDisplay.textContent =
+            stop.toFixed(2) + " pip";
+
+    }
+
+    if(oneLotRiskElement){
+
+        oneLotRiskElement.textContent =
+            "$" + oneLotRisk.toFixed(2);
+
+    }
+
+    if(pipDisplay){
+
+        pipDisplay.textContent =
+            "$" + pipValue.toFixed(2);
+
+    }
+
+}
+
+/* =========================================================
+   STORAGE
+========================================================= */
+
+let trades = [];
+
+function loadTrades(){
+
+    try{
+
+        const saved =
+            localStorage.getItem(
+                "darkDiamondTrades"
+            );
+
+        if(saved){
+
+            const parsed =
+                JSON.parse(saved);
+
+            trades =
+                Array.isArray(parsed)
+                    ? parsed
+                    : [];
+
+        }else{
+
+            trades = [];
+
+        }
+
+    }catch(error){
+
+        console.warn(
+            "Storage parse error:",
+            error
+        );
+
+        trades = [];
+
+    }
+
+    renderTrades();
+    updateStats();
+    drawChart();
+
+}
+
+function saveTrades(){
+
+    try{
+
+        localStorage.setItem(
+            "darkDiamondTrades",
+            JSON.stringify(trades)
+        );
+
+    }catch(error){
+
+        showToast(
+            "ذخیره اطلاعات در مرورگر ممکن نیست."
+        );
+
+    }
+
+}
+
+/* =========================================================
+   ADD TRADE
+========================================================= */
+
+function addTrade(){
+
+    const confirmation =
+        getConfirmationPercent();
+
+    if(confirmation < 80){
+
+        showToast(
+            "ژورنال قفل است؛ حداقل ۸۰٪ تأیید لازم است."
+        );
+
+        return;
+
+    }
+
+    const date =
+        document.getElementById(
+            "tradeDate"
+        ).value ||
+        new Date()
+            .toISOString()
+            .slice(0,10);
+
+    const side =
+        document.getElementById(
+            "tradeSide"
+        ).value;
+
+    const lot =
+        Number(
+            document.getElementById(
+                "tradeLot"
+            ).value
+        );
+
+    const entry =
+        Number(
+            document.getElementById(
+                "entry"
+            ).value
+        );
+
+    const stop =
+        Number(
+            document.getElementById(
+                "stopLoss"
+            ).value
+        );
+
+    const tp =
+        Number(
+            document.getElementById(
+                "takeProfit"
+            ).value
+        );
+
+    const exit =
+        Number(
+            document.getElementById(
+                "exitPrice"
+            ).value
+        );
+
+    const pnl =
+        Number(
+            document.getElementById(
+                "tradePnL"
+            ).value
+        );
+
+    const risk =
+        Number(
+            document.getElementById(
+                "tradeRisk"
+            ).value
+        ) || 0;
+
+    const result =
+        document.getElementById(
+            "tradeResult"
+        ).value;
+
+    const note =
+        document.getElementById(
+            "tradeNote"
+        ).value
+        .trim();
+
+    if(
+        !Number.isFinite(lot) ||
+        lot <= 0 ||
+        !Number.isFinite(entry) ||
+        !Number.isFinite(exit)
+    ){
+
+        showToast(
+            "حجم، قیمت ورود و قیمت خروج را صحیح وارد کن."
+        );
+
+        return;
+
+    }
+
+    let rr = 0;
+
+    const riskDistance =
+        Math.abs(entry - stop);
+
+    const rewardDistance =
+        Math.abs(tp - entry);
+
+    if(
+        Number.isFinite(riskDistance) &&
+        riskDistance > 0
+    ){
+
+        rr =
+            rewardDistance /
+            riskDistance;
+
+    }
+
+    const trade = {
+
+        id: Date.now(),
+
+        date: date,
+
+        side: side,
+
+        lot: lot,
+
+        entry: entry,
+
+        stop: Number.isFinite(stop)
+            ? stop
+            : 0,
+
+        tp: Number.isFinite(tp)
+            ? tp
+            : 0,
+
+        exit: exit,
+
+        pnl: Number.isFinite(pnl)
+            ? pnl
+            : 0,
+
+        rr: Number.isFinite(rr)
+            ? rr
+            : 0,
+
+        confirmation: confirmation,
+
+        risk: risk,
+
+        result: result,
+
+        note: note
+
+    };
+
+    trades.push(trade);
+
+    saveTrades();
+
+    renderTrades();
+
+    updateStats();
+
+    drawChart();
+
+    showToast(
+        "معامله با موفقیت در ژورنال ثبت شد."
+    );
+
+    clearTradeForm();
+
+}
+
+/* =========================================================
+   CLEAR FORM
+========================================================= */
+
+function clearTradeForm(){
+
+    const ids = [
+
+        "tradeLot",
+        "entry",
+        "stopLoss",
+        "takeProfit",
+        "exitPrice",
+        "tradePnL",
+        "tradeNote"
+
+    ];
+
+    ids.forEach(function(id){
+
+        const element =
+            document.getElementById(id);
+
+        if(element){
+
+            element.value = "";
+
+        }
+
+    });
+
+    const risk =
+        document.getElementById(
+            "tradeRisk"
+        );
+
+    if(risk){
+
+        risk.value = "1";
+
+    }
+
+    const confirmation =
+        document.getElementById(
+            "tradeConfirm"
+        );
+
+    if(confirmation){
+
+        confirmation.value =
+            getConfirmationPercent();
+
+    }
+
+}
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+function deleteTrade(id){
+
+    const exists =
+        trades.some(function(trade){
+
+            return trade.id === id;
+
+        });
+
+    if(!exists){
+        return;
+    }
+
+    trades =
+        trades.filter(function(trade){
+
+            return trade.id !== id;
+
+        });
+
+    saveTrades();
+
+    renderTrades();
+
+    updateStats();
+
+    drawChart();
+
+    showToast(
+        "معامله حذف شد."
+    );
+
+}
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+/* =========================================================
+   RENDER TABLE
+========================================================= */
+
+function renderTrades(){
+
+    const tbody =
+        document.getElementById(
+            "tradeTable"
+        );
+
+    if(!tbody){
+        return;
+    }
+
+    tbody.innerHTML = "";
+
+    if(trades.length === 0){
+
+        const tr =
+            document.createElement("tr");
+
+        tr.innerHTML = `
+            <td colspan="14"
+                style="text-align:center;padding:35px">
+                هنوز معامله‌ای ثبت نشده است.
+            </td>
+        `;
+
+        tbody.appendChild(tr);
+
+        return;
+
+    }
+
+    trades.forEach(function(t,index){
+
+        const tr =
+            document.createElement("tr");
+
+        const pnl =
+            Number(t.pnl) || 0;
+
+        const pnlClass =
+            pnl >= 0
+                ? "profit"
+                : "loss";
+
+        const result =
+            t.result ||
+            (pnl > 0
+                ? "WIN"
+                : pnl < 0
+                    ? "LOSS"
+                    : "BE");
+
+        const resultClass =
+            result === "WIN"
+                ? "profit"
+                : result === "LOSS"
+                    ? "loss"
+                    : "";
+
+        tr.innerHTML = `
+
+            <td>${index + 1}</td>
+
+            <td>
+                ${escapeHTML(t.date)}
+            </td>
+
+            <td>
+                ${escapeHTML(t.side)}
+            </td>
+
+            <td>
+                ${Number(t.lot || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.entry || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.exit || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.stop || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.tp || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.rr || 0).toFixed(2)}
+            </td>
+
+            <td>
+                ${Number(t.confirmation || 0)}%
+            </td>
+
+            <td>
+                ${Number(t.risk || 0).toFixed(1)}%
+            </td>
+
+            <td class="${pnlClass}">
+                $${pnl.toFixed(2)}
+            </td>
+
+            <td class="${resultClass}">
+                ${escapeHTML(result)}
+            </td>
+
+            <td>
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteTrade(${t.id})">
+
+                    حذف
+
+                </button>
+
+            </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+function updateStats(){
+
+    const total =
+        trades.length;
+
+    const wins =
+        trades.filter(function(t){
+
+            return Number(t.pnl) > 0;
+
+        });
+
+    const losses =
+        trades.filter(function(t){
+
+            return Number(t.pnl) < 0;
+
+        });
+
+    const pnl =
+        trades.reduce(
+            function(sum,t){
+
+                return sum +
+                    (Number(t.pnl) || 0);
+
+            },
+            0
+        );
+
+    const winRate =
+        total > 0
+            ? (wins.length / total) * 100
+            : 0;
+
+    const rrValues =
+        trades
+            .map(function(t){
+
+                return Number(t.rr);
+
+            })
+            .filter(function(v){
+
+                return Number.isFinite(v) &&
+                       v > 0;
+
+            });
+
+    const avgRR =
+        rrValues.length
+            ? rrValues.reduce(
+                function(a,b){
+                    return a+b;
+                },
+                0
+            ) / rrValues.length
+            : 0;
+
+    const avgWin =
+        wins.length
+            ? wins.reduce(
+                function(a,t){
+                    return a + Number(t.pnl);
+                },
+                0
+            ) / wins.length
+            : 0;
+
+    const avgLoss =
+        losses.length
+            ? losses.reduce(
+                function(a,t){
+                    return a + Number(t.pnl);
+                },
+                0
+            ) / losses.length
+            : 0;
+
+    const best =
+        trades.length
+            ? Math.max.apply(
+                null,
+                trades.map(function(t){
+                    return Number(t.pnl) || 0;
+                })
+            )
+            : 0;
+
+    const worst =
+        trades.length
+            ? Math.min.apply(
+                null,
+                trades.map(function(t){
+                    return Number(t.pnl) || 0;
+                })
+            )
+            : 0;
+
+    const riskValues =
+        trades
+            .map(function(t){
+                return Number(t.risk) || 0;
+            })
+            .filter(function(v){
+                return v > 0;
+            });
+
+    const avgRisk =
+        riskValues.length
+            ? riskValues.reduce(
+                function(a,b){
+                    return a+b;
+                },
+                0
+            ) / riskValues.length
+            : 0;
+
+    const grossProfit =
+        wins.reduce(
+            function(a,t){
+                return a + Number(t.pnl);
+            },
+            0
+        );
+
+    const grossLoss =
+        Math.abs(
+            losses.reduce(
+                function(a,t){
+                    return a + Number(t.pnl);
+                },
+                0
+            )
+        );
+
+    const profitFactor =
+        grossLoss > 0
+            ? grossProfit / grossLoss
+            : grossProfit > 0
+                ? grossProfit
+                : 0;
+
+    setText(
+        "totalTrades",
+        total
+    );
+
+    setText(
+        "wins",
+        wins.length
+    );
+
+    setText(
+        "losses",
+        losses.length
+    );
+
+    setText(
+        "winRate",
+        winRate.toFixed(1) + "%"
+    );
+
+    const net =
+        document.getElementById(
+            "netPnL"
+        );
+
+    if(net){
+
+        net.textContent =
+            "$" + pnl.toFixed(2);
+
+        net.className =
+            pnl >= 0
+                ? "profit"
+                : "loss";
+
+    }
+
+    setText(
+        "avgRR",
+        avgRR.toFixed(2)
+    );
+
+    setMoney(
+        "avgWin",
+        avgWin
+    );
+
+    setMoney(
+        "avgLoss",
+        avgLoss
+    );
+
+    setMoney(
+        "bestTrade",
+        best
+    );
+
+    setMoney(
+        "worstTrade",
+        worst
+    );
+
+    setText(
+        "avgRisk",
+        avgRisk.toFixed(2) + "%"
+    );
+
+    setText(
+        "profitFactor",
+        profitFactor.toFixed(2)
+    );
+
+}
+
+function setText(id,value){
+
+    const el =
+        document.getElementById(id);
+
+    if(el){
+
+        el.textContent = value;
+
+    }
+
+}
+
+function setMoney(id,value){
+
+    const el =
+        document.getElementById(id);
+
+    if(!el){
+        return;
+    }
+
+    el.textContent =
+        "$" +
+        Number(value || 0)
+            .toFixed(2);
+
+    el.className =
+        Number(value || 0) >= 0
+            ? "profit"
+            : "loss";
+
+}
+
+/* =========================================================
+   EQUITY CHART
+========================================================= */
+
+function drawChart(){
+
+    const canvas =
+        document.getElementById(
+            "equityChart"
+        );
+
+    if(!canvas){
+        return;
+    }
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    if(rect.width <= 0 || rect.height <= 0){
+        return;
+    }
+
+    const ratio =
+        window.devicePixelRatio || 1;
+
+    canvas.width =
+        Math.floor(
+            rect.width * ratio
+        );
+
+    canvas.height =
+        Math.floor(
+            rect.height * ratio
+        );
+
+    const ctx =
+        canvas.getContext("2d");
+
+    ctx.setTransform(
+        ratio,
+        0,
+        0,
+        ratio,
+        0,
+        0
+    );
+
+    const width =
+        rect.width;
+
+    const height =
+        rect.height;
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+    const light =
+        document.body.classList.contains(
+            "light"
+        );
+
+    const textColor =
+        light
+            ? "#55708d"
+            : "#8ba8c5";
+
+    const gridColor =
+        light
+            ? "rgba(37,99,235,.10)"
+            : "rgba(125,211,252,.08)";
+
+    /* Grid */
+
+    ctx.strokeStyle =
+        gridColor;
+
+    ctx.lineWidth = 1;
+
+    for(
+        let i = 0;
+        i <= 5;
+        i++
+    ){
+
+        const y =
+            25 +
+            ((height - 50) / 5) * i;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            0,
+            y
+        );
+
+        ctx.lineTo(
+            width,
+            y
+        );
+
+        ctx.stroke();
+
+    }
+
+    if(trades.length === 0){
+
+        ctx.fillStyle =
+            textColor;
+
+        ctx.font =
+            "12px Vazirmatn";
+
+        ctx.textAlign =
+            "center";
+
+        ctx.fillText(
+            "هنوز معامله‌ای ثبت نشده است",
+            width / 2,
+            height / 2
+        );
+
+        return;
+
+    }
+
+    let equity = 0;
+
+    const values = [0];
+
+    trades.forEach(function(t){
+
+        equity +=
+            Number(t.pnl) || 0;
+
+        values.push(equity);
+
+    });
+
+    let min =
+        Math.min.apply(
+            null,
+            values
+        );
+
+    let max =
+        Math.max.apply(
+            null,
+            values
+        );
+
+    if(min === max){
+
+        min -= 1;
+        max += 1;
+
+    }
+
+    const range =
+        max - min;
+
+    const padX = 30;
+    const padY = 35;
+
+    const points =
+        values.map(
+            function(value,index){
+
+                const x =
+                    padX +
+                    (
+                        index /
+                        Math.max(
+                            values.length - 1,
+                            1
+                        )
+                    ) *
+                    (
+                        width -
+                        padX * 2
+                    );
+
+                const y =
+                    height -
+                    padY -
+                    (
+                        (value - min) /
+                        range
+                    ) *
+                    (
+                        height -
+                        padY * 2
+                    );
+
+                return {
+                    x:x,
+                    y:y
+                };
+
+            }
+        );
+
+    /* Area */
+
+    const gradient =
+        ctx.createLinearGradient(
+            0,
+            0,
+            0,
+            height
+        );
+
+    gradient.addColorStop(
+        0,
+        "rgba(56,189,248,.22)"
+    );
+
+    gradient.addColorStop(
+        1,
+        "rgba(56,189,248,0)"
+    );
+
+    ctx.beginPath();
+
+    points.forEach(
+        function(point,index){
+
+            if(index === 0){
+
+                ctx.moveTo(
+                    point.x,
+                    point.y
+                );
+
+            }else{
+
+                ctx.lineTo(
+                    point.x,
+                    point.y
+                );
+
+            }
+
+        }
+    );
+
+    const last =
+        points[points.length - 1];
+
+    const first =
+        points[0];
+
+    ctx.lineTo(
+        last.x,
+        height
+    );
+
+    ctx.lineTo(
+        first.x,
+        height
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle =
+        gradient;
+
+    ctx.fill();
+
+    /* Line */
+
+    ctx.beginPath();
+
+    points.forEach(
+        function(point,index){
+
+            if(index === 0){
+
+                ctx.moveTo(
+                    point.x,
+                    point.y
+                );
+
+            }else{
+
+                ctx.lineTo(
+                    point.x,
+                    point.y
+                );
+
+            }
+
+        }
+    );
+
+    ctx.strokeStyle =
+        "#38bdf8";
+
+    ctx.lineWidth = 3;
+
+    ctx.lineCap =
+        "round";
+
+    ctx.lineJoin =
+        "round";
+
+    ctx.stroke();
+
+    /* Points */
+
+    points.forEach(
+        function(point,index){
+
+            if(index === 0){
+                return;
+            }
+
+            ctx.beginPath();
+
+            ctx.arc(
+                point.x,
+                point.y,
+                5,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                "#ffffff";
+
+            ctx.fill();
+
+            ctx.beginPath();
+
+            ctx.arc(
+                point.x,
+                point.y,
+                2.5,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                "#38bdf8";
+
+            ctx.fill();
+
+        }
+    );
+
+    /* Zero line */
+
+    if(
+        min <= 0 &&
+        max >= 0
+    ){
+
+        const zeroY =
+            height -
+            padY -
+            (
+                (0 - min) /
+                range
+            ) *
+            (
+                height -
+                padY * 2
+            );
+
+        ctx.setLineDash(
+            [5,6]
+        );
+
+        ctx.strokeStyle =
+            light
+                ? "rgba(15,23,42,.18)"
+                : "rgba(255,255,255,.18)";
+
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            0,
+            zeroY
+        );
+
+        ctx.lineTo(
+            width,
+            zeroY
+        );
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+    }
+
+    /* Current value */
+
+    const current =
+        values[values.length - 1];
+
+    ctx.fillStyle =
+        textColor;
+
+    ctx.font =
+        "11px Inter";
+
+    ctx.textAlign =
+        "left";
+
+    ctx.fillText(
+        "$" + current.toFixed(2),
+        10,
+        18
+    );
+
+}
+
+/* =========================================================
+   CSV EXPORT
+========================================================= */
+
+function exportCSV(){
+
+    if(trades.length === 0){
+
+        showToast(
+            "ابتدا حداقل یک معامله ثبت کن."
+        );
+
+        return;
+
+    }
+
+    const headers = [
+
+        "Date",
+        "Side",
+        "Lot",
+        "Entry",
+        "Exit",
+        "Stop Loss",
+        "Take Profit",
+        "RR",
+        "Confirmation",
+        "Risk %",
+        "PnL",
+        "Result",
+        "Note"
+
+    ];
+
+    const rows =
+        trades.map(
+            function(t){
+
+                return [
+
+                    t.date,
+                    t.side,
+                    t.lot,
+                    t.entry,
+                    t.exit,
+                    t.stop,
+                    t.tp,
+                    t.rr,
+                    t.confirmation + "%",
+                    t.risk + "%",
+                    t.pnl,
+                    t.result,
+                    t.note
+
+                ];
+
+            }
+        );
+
+    let csv =
+        "\uFEFF" +
+        headers.join(",") +
+        "\n";
+
+    rows.forEach(
+        function(row){
+
+            csv +=
+                row.map(
+                    function(value){
+
+                        const text =
+                            String(
+                                value ?? ""
+                            );
+
+                        return '"' +
+                            text.replace(
+                                /"/g,
+                                '""'
+                            ) +
+                            '"';
+
+                    }
+                ).join(",") +
+                "\n";
+
+        }
+    );
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type:
+                    "text/csv;charset=utf-8;"
+            }
+        );
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+    link.href = url;
+
+    link.download =
+        "dark-diamond-journal.csv";
+
+    document.body.appendChild(
+        link
+    );
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(
+        url
+    );
+
+    showToast(
+        "خروجی CSV آماده شد."
+    );
+
+}
+
+/* =========================================================
+   PDF EXPORT
+========================================================= */
+
+function exportPDF(){
+
+    if(trades.length === 0){
+
+        showToast(
+            "ابتدا حداقل یک معامله ثبت کن."
+        );
+
+        return;
+
+    }
+
+    const total =
+        trades.length;
+
+    const wins =
+        trades.filter(
+            function(t){
+                return Number(t.pnl) > 0;
+            }
+        ).length;
+
+    const losses =
+        trades.filter(
+            function(t){
+                return Number(t.pnl) < 0;
+            }
+        ).length;
+
+    const pnl =
+        trades.reduce(
+            function(sum,t){
+                return sum +
+                    (Number(t.pnl) || 0);
+            },
+            0
+        );
+
+    const winRate =
+        total
+            ? ((wins / total) * 100)
+                .toFixed(1)
+            : "0.0";
+
+    const rrValues =
+        trades
+            .map(function(t){
+                return Number(t.rr);
+            })
+            .filter(function(v){
+                return Number.isFinite(v) &&
+                       v > 0;
+            });
+
+    const avgRR =
+        rrValues.length
+            ? rrValues.reduce(
+                function(a,b){
+                    return a+b;
+                },
+                0
+            ) / rrValues.length
+            : 0;
+
+    const rows =
+        trades.map(
+            function(t,index){
+
+                return `
+
+                    <tr>
+
+                        <td>${index + 1}</td>
+
+                        <td>
+                            ${escapeHTML(t.date)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(t.side)}
+                        </td>
+
+                        <td>
+                            ${Number(t.lot || 0).toFixed(2)}
+                        </td>
+
+                        <td>
+                            ${Number(t.entry || 0).toFixed(2)}
+                        </td>
+
+                        <td>
+                            ${Number(t.exit || 0).toFixed(2)}
+                        </td>
+
+                        <td>
+                            ${Number(t.rr || 0).toFixed(2)}
+                        </td>
+
+                        <td>
+                            ${Number(t.risk || 0).toFixed(1)}%
+                        </td>
+
+                        <td>
+                            $${Number(t.pnl || 0).toFixed(2)}
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        ).join("");
+
+    const html = `
+
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dark Diamond Journal</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    color:#10233b;
+    padding:35px;
+}
+
+h1{
+    color:#0b5fa5;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#61748a;
+    margin-bottom:25px;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin:20px 0;
+}
+
+.box{
+    padding:15px;
+    border:1px solid #d5e3ef;
+    border-radius:10px;
+    background:#f6fbff;
+}
+
+.box span{
+    display:block;
+    font-size:11px;
+    color:#64748b;
+}
+
+.box strong{
+    display:block;
+    margin-top:5px;
+    font-size:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:25px;
+}
+
+th,
+td{
+    border:1px solid #d9e3ed;
+    padding:8px;
+    font-size:10px;
+}
+
+th{
+    background:#e9f7ff;
+    color:#075985;
+}
+
+.footer{
+    margin-top:30px;
+    color:#64748b;
+    font-size:10px;
+}
+
+@media print{
+
+    body{
+        padding:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+    DARK DIAMOND
+</h1>
+
+<div class="subtitle">
+    Trading Journal • XAUUSD • 3M → 1M
+</div>
+
+<p>
+    ساختار استراتژی:
+    جهت بازار → ناحیه معتبر → پولبک 3M → تأیید 1M → ورود
+</p>
+
+<div class="summary">
+
+    <div class="box">
+        <span>معاملات</span>
+        <strong>${total}</strong>
+    </div>
+
+    <div class="box">
+        <span>برد</span>
+        <strong>${wins}</strong>
+    </div>
+
+    <div class="box">
+        <span>باخت</span>
+        <strong>${losses}</strong>
+    </div>
+
+    <div class="box">
+        <span>Win Rate</span>
+        <strong>${winRate}%</strong>
+    </div>
+
+    <div class="box">
+        <span>برایند</span>
+        <strong>$${pnl.toFixed(2)}</strong>
+    </div>
+
+</div>
+
+<p>
+    میانگین R:R:
+    <strong>${avgRR.toFixed(2)}</strong>
+</p>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>تاریخ</th>
+<th>نوع</th>
+<th>حجم</th>
+<th>ورود</th>
+<th>خروج</th>
+<th>R:R</th>
+<th>ریسک</th>
+<th>P/L</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+${rows}
+
+</tbody>
+
+</table>
+
+<div class="footer">
+    Generated by Dark Diamond Trading Journal
+</div>
+
+<script>
+
+window.onload = function(){
+
+    setTimeout(
+        function(){
+            window.print();
+        },
+        300
+    );
+
+};
+
+<\/script>
+
+</body>
+
+</html>
+
+`;
+
+    const popup =
+        window.open(
+            "",
+            "_blank"
+        );
+
+    if(!popup){
+
+        showToast(
+            "پنجره PDF توسط مرورگر مسدود شده است."
+        );
+
+        return;
+
+    }
+
+    popup.document.open();
+
+    popup.document.write(
+        html
+    );
+
+    popup.document.close();
+
+}
+
+/* =========================================================
+   DEFAULT DATE
+========================================================= */
+
+function setDefaultDate(){
+
+    const dateInput =
+        document.getElementById(
+            "tradeDate"
+        );
+
+    if(dateInput){
+
+        dateInput.value =
+            new Date()
+                .toISOString()
+                .slice(0,10);
+
+    }
+
+}
+
+/* =========================================================
+   LIVE CALCULATOR
+========================================================= */
+
+function setupCalculator(){
+
+    const ids = [
+
+        "calcBalance",
+        "calcRisk",
+        "calcStop",
+        "calcPipValue"
+
+    ];
+
+    ids.forEach(
+        function(id){
+
+            const el =
+                document.getElementById(
+                    id
+                );
+
+            if(el){
+
+                el.addEventListener(
+                    "input",
+                    calculateLot
+                );
+
+            }
+
+        }
+    );
+
+}
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+let resizeTimer = null;
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        clearTimeout(
+            resizeTimer
+        );
+
+        resizeTimer =
+            setTimeout(
+                drawChart,
+                100
+            );
+
+    }
+);
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+function initializeApp(){
+
+    loadTheme();
+
+    loadTrades();
+
+    setupConfirmations();
+
+    setupCalculator();
+
+    setDefaultDate();
+
+    calculateLot();
+
+    updateConfirmations();
+
+    drawChart();
+
+}
+
+/* Initial page */
+
+(function(){
+
+    loadTheme();
+
+    setupConfirmations();
+
+    setupCalculator();
+
+    setDefaultDate();
+
+    calculateLot();
+
+    updateConfirmations();
+
+})();
+</script>
+
+</body>
+</html>
